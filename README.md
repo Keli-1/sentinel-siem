@@ -1,5 +1,7 @@
 # Sentinel — Security monitoring (SIEM)
 
+![Screenshot](docs/screenshot.webp)
+
 Lightweight agents ship logs to a rule engine that raises alerts mapped to MITRE ATT&CK, ready for analyst triage.
 
 **Live demo:** https://keli-sentinel-siem.onrender.com *(free hosting: the first visit after a quiet spell can take up to a minute to wake up, and demo data resets then)*

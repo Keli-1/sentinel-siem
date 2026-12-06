@@ -5,8 +5,28 @@ const statusBadge = (s) => html`<span class="badge ${{ open: 'err', investigatin
 const time = (ts) => new Date(ts.replace(' ', 'T') + 'Z').toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const hbars = (rows, label, href) => { const max = Math.max(1, ...rows.map((r) => r.n)); return rows.length ? html`<div class="hbar">${rows.map((r) => html`<a href="${href(r)}" style="color:inherit">${label(r)}</a><b class="right">${r.n}</b><span class="bar"><i style="width:${(r.n / max) * 100}%"></i></span>`)}</div>` : html`<p class="muted small">No data.</p>`; };
 
+const landing = () => html`<section class="lhero frame">
+    <div class="lhero__copy"><span class="kick">Real-time detection</span>
+      <h1>Keep your servers<br>safe &amp; watched<br>around the clock</h1>
+      <p>Sentinel collects logs from every agent, matches them against detection rules mapped to MITRE ATT&amp;CK, and raises alerts your team can triage in one place.</p>
+      <div class="row"><a class="btn line" href="#/login">Open console</a><a class="btn white" href="#/login">Try the demo</a></div>
+      <div class="rated"><span class="faces"><i></i><i></i><i></i></span><span>Built for SOC teams<br><span class="muted">admins &amp; analysts</span></span></div></div>
+    <div class="lhero__art"><div class="globe"><b style="--x:38%;--y:30%"></b><b style="--x:62%;--y:22%"></b><b style="--x:70%;--y:48%"></b><b style="--x:48%;--y:58%"></b><b style="--x:80%;--y:70%"></b><b style="--x:30%;--y:72%"></b></div>
+      <div class="mini"><span class="flags">● ● ●</span><small>Agents reporting from every server, around the world.</small><a href="#/login">Sign in →</a></div></div></section>
+  <div class="logos frame">${['auth.log', 'nginx', 'Windows', 'firewall', 'antivirus', 'FIM'].map((x) => html`<span>◇ ${x}</span>`)}</div>
+  <section class="frame center pad"><span class="kick">Security</span><h2 class="mono">More than a log viewer</h2>
+    <p class="muted narrow">Sentinel is a lightweight SIEM: agents, rules, alerts, blocklists and team triage, all in one dashboard.</p></section>
+  <div class="split frame">
+    <div><h3 class="mono">Detection from day one</h3><p class="muted">Built-in rules spot brute force, web attacks, malware and file changes, and you can add your own regex rules.</p><a class="go" href="#/login">Get started →</a>
+      <div class="shield"><span>🔒</span></div></div>
+    <div><h3 class="mono">Control it from the dashboard</h3><p class="muted">When an agent connects it appears in your console, where you can watch its status, rotate keys and block IPs.</p><a class="go" href="#/login">Get started →</a>
+      <div class="conn"><div class="row between"><b>◈ Sentinel</b><span class="g small">CONNECTED</span></div><div class="row between"><span>web-01<br><small class="muted">10.0.0.12 · Ubuntu</small></span><span>Active</span></div><div class="warnrow">⚠ 23 threats blocked<br><small>in the last 2 hours</small></div></div></div></div>
+  <div class="statsrow frame">${[['15', 'Severity levels'], ['MITRE', 'ATT&amp;CK mapped'], ['HMAC', 'Signed agent keys'], ['24/7', 'Event ingest']].map(([b, s]) => html`<div><b>${b}</b><span>${UI.raw(s)}</span></div>`)}</div>
+  <section class="frame center pad"><span class="kick">All-in-one security suite</span><h2 class="mono">Your complete<br>monitoring ecosystem</h2><p class="muted narrow">Alerts, events, agents, rules and blocklists working together.</p>
+    <div class="trio">${[['⚡', 'Alerts', 'Triage, assign and resolve'], ['◎', 'Agents', 'Heartbeats and keys'], ['⛨', 'Blocklist', 'Pushed to every agent']].map(([i, b, t]) => html`<div><i>${i}</i><b>${b}</b><small class="muted">${t}</small></div>`)}</div></section>`;
+
 async function overview(_, q, el) {
-  requireUser();
+  if (!UI.user) { el.innerHTML = String(landing()); return; }
   const hours = q.hours || 24; const o = await api('/overview?hours=' + hours);
   const max = Math.max(1, ...o.timeline.map((t) => t.n));
   const agents = Object.fromEntries(o.agents.map((a) => [a.status, a.n]));
