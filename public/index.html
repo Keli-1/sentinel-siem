@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel</title>
+<meta name="description" content="Sentinel — security monitoring and alerting">
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#/"><span class="logo">◈</span>Sentinel</a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-auth>Overview</a><a href="#/alerts" data-auth>Alerts</a><a href="#/events" data-auth>Events</a><a href="#/agents" data-auth>Agents</a>
+    <a href="#/rules" data-auth>Rules</a><a href="#/blocklist" data-auth>Blocklist</a><a href="#/users" data-role="admin">Users</a>
+  </nav>
+  <div class="userbox"><span id="userbox"></span><button class="btn ghost menu-btn" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button></div>
+</div></header>
+<main id="view" class="wrap"></main>
+<script src="/client.js"></script><script src="/app.js"></script>
+</body>
+</html>
